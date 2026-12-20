@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>torrent-wire</Name>
+  <Repository>ghcr.io/wildfirebill-unraid/torrent-wire:latest</Repository>
+  <Registry>https://ghcr.io</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/wildfirebill-unraid/torrent-wire/issues</Support>
+  <Project>https://github.com/wildfirebill-unraid/torrent-wire</Project>
+  <Overview><![CDATA[Local torrent release desk with <strong>multi-indexer search</strong>, scheduled feeds and one-click sending to <strong>qBittorrent</strong>, <strong>Transmission</strong> or <strong>qui</strong>, with categories per client.
+<ul>
+  <li>Torznab indexers, Jackett and Prowlarr sources</li>
+  <li>Feed refreshes every 5 minutes by default (interval configurable)</li>
+  <li>Send releases to qBittorrent, Transmission or qui, with category defaults per indexer and media type</li>
+  <li>Duplicate-send guard, send history and per-indexer refresh log</li>
+  <li>Encrypted local config and state (AES-256-GCM) in /app/data</li>
+  <li>Web UI served by the same container on port 8787</li>
+</ul>
+Documentation: <a href="https://github.com/wildfirebill-unraid/torrent-wire">GitHub repo</a>]]></Overview>
+  <Category>Downloaders:BitTorrent</Category>
+  <WebUI>http://[IP]:[PORT:8787]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/wildfirebill-unraid/unraid-configs/main/templates/torrent-wire/torrent-wire.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/wildfirebill-unraid/unraid-configs/main/templates/torrent-wire/icon.svg</Icon>
+  <Description>Local torrent release desk: search Torznab indexers, Jackett and Prowlarr, refresh feeds on a schedule, and send releases to qBittorrent, Transmission or qui with categories.</Description>
+  <Networking>
+    <Mode>bridge</Mode>
+    <Publish>
+      <Port>
+        <HostPort>8787</HostPort>
+        <ContainerPort>8787</ContainerPort>
+        <Protocol>tcp</Protocol>
+      </Port>
+    </Publish>
+  </Networking>
+  <Data>
+    <Volume>
+      <HostDir>/mnt/user/appdata/torrent-wire</HostDir>
+      <ContainerDir>/app/data</ContainerDir>
+      <Mode>rw</Mode>
+    </Volume>
+  </Data>
+  <Environment/>
+  <Labels/>
+  <Config Name="WebUI Port" Target="8787" Default="8787" Mode="tcp" Description="Port for the web UI and API." Type="Port" Display="always" Required="true" Mask="false"/>
+  <Config Name="AppData" Target="/app/data" Default="/mnt/user/appdata/torrent-wire" Mode="rw" Description="Persistent storage for config.json, state.json and secret.key. The container runs as uid/gid 1000 (node), so this folder must be writable by uid 1000, e.g. run: chown -R 1000:1000 /mnt/user/appdata/torrent-wire. Back this folder up together with secret.key." Type="Path" Display="always" Required="true" Mask="false"/>
+</Container>
