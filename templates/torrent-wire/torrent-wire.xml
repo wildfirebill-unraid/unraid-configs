@@ -7,8 +7,8 @@
   <MyIP/>
   <Shell>bash</Shell>
   <Privileged>false</Privileged>
-  <Support>https://github.com/wildfirebill-unraid/torrent-wire/issues</Support>
-  <Project>https://github.com/wildfirebill-unraid/torrent-wire</Project>
+  <Support>https://github.com/wildfirebill-arrrs/torrent-wire/issues</Support>
+  <Project>https://github.com/wildfirebill-arrrs/torrent-wire</Project>
   <Overview><![CDATA[Local torrent release desk with <strong>multi-indexer search</strong>, scheduled feeds and one-click sending to <strong>qBittorrent</strong>, <strong>Transmission</strong> or <strong>qui</strong>, with categories per client.
 <ul>
   <li>Torznab indexers, Jackett and Prowlarr sources</li>
@@ -18,7 +18,7 @@
   <li>Encrypted local config and state (AES-256-GCM) in /app/data</li>
   <li>Web UI served by the same container on port 8787</li>
 </ul>
-Documentation: <a href="https://github.com/wildfirebill-unraid/torrent-wire">GitHub repo</a>]]></Overview>
+Documentation and source: <a href="https://github.com/wildfirebill-arrrs/torrent-wire">wildfirebill-arrrs/torrent-wire on GitHub</a>]]></Overview>
   <Category>Downloaders:BitTorrent</Category>
   <WebUI>http://[IP]:[PORT:8787]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/wildfirebill-unraid/unraid-configs/main/templates/torrent-wire/torrent-wire.xml</TemplateURL>

@@ -10,7 +10,7 @@
   <li>Encrypted local config and state (AES-256-GCM) in /app/data</li>
   <li>Web UI served by the same container on port 8787</li>
 </ul>
-Documentation: <a href="https://github.com/wildfirebill-unraid/torrent-wire">GitHub repo</a>]]>
+Documentation and source: <a href="https://github.com/wildfirebill-arrrs/torrent-wire">wildfirebill-arrrs/torrent-wire on GitHub</a>]]>
   </Profile>
   <Icon>https://raw.githubusercontent.com/wildfirebill-unraid/unraid-configs/main/templates/torrent-wire/icon.svg</Icon>
   <WebPage>https://github.com/wildfirebill-unraid/unraid-configs/tree/main/templates/torrent-wire</WebPage>
