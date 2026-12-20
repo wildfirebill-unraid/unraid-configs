@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Container version="2">
+  <Name>Usenet-Wire</Name>
+  <Repository>ghcr.io/wildfirebill-arrrs/usenet-wire:latest</Repository>
+  <Registry>https://ghcr.io/wildfirebill-arrrs/usenet-wire</Registry>
+  <Network>bridge</Network>
+  <MyIP></MyIP>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/wildfirebill-arrrs/usenet-wire/issues</Support>
+  <Project>https://github.com/wildfirebill-arrrs/usenet-wire</Project>
+  <Overview>A local Usenet release desk: Newznab, NZBHydra2 and Prowlarr sources with a scheduled feed, and one-click sending to SABnzbd or NZBGet.</Overview>
+  <Description>Usenet Wire gathers releases from every enabled indexer on a schedule you choose (5 minutes by default), merges matching releases across indexers into one card, and sends them to SABnzbd or NZBGet in one click. It supports Newznab indexers, NZBHydra2 as a search source, and Prowlarr indexer import plus catalog adds. Indexer and downloader API keys are encrypted at rest (AES-256-GCM) in the appdata folder and never sent back to the browser. Open the WebUI to add your indexers and download clients. Back up the appdata folder: losing secret.key means re-entering every saved key.</Description>
+  <Category>Tools:Utilities</Category>
+  <WebUI>http://[IP]:[PORT:8787]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/wildfirebill-unraid/unraid-configs/main/templates/usenet-wire.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/wildfirebill-arrrs/usenet-wire/main/web/public/favicon.svg</Icon>
+  <ExtraParams></ExtraParams>
+  <PostArgs></PostArgs>
+  <ExtraSearchTerms>usenet indexer newznab prowlarr nzbhydra hydra sabnzbd nzbget nzb release desk</ExtraSearchTerms>
+  <Changes>Initial release</Changes>
+  <MinVer>6.10</MinVer>
+  <MaxVer></MaxVer>
+  <License>MIT</License>
+
+  <Config Name="WebUI Port" Target="8787" Default="8787" Mode="tcp" Description="Port for the Usenet Wire web UI." Type="Port" Display="always" Required="true" Mask="false">8787</Config>
+  <Config Name="Appdata" Target="/data" Default="/mnt/cache/appdata/arrrs/usenet-wire" Mode="rw" Description="Config, feed state, send history and the encryption key (secret.key). Back this up." Type="Path" Display="always" Required="true" Mask="false">/mnt/cache/appdata/arrrs/usenet-wire</Config>
+  <Config Name="PUID" Target="PUID" Default="99" Description="User ID to run as (Unraid nobody=99)." Type="Variable" Display="advanced" Required="false" Mask="false">99</Config>
+  <Config Name="PGID" Target="PGID" Default="100" Description="Group ID to run as (Unraid users=100)." Type="Variable" Display="advanced" Required="false" Mask="false">100</Config>
+  <Config Name="Timezone" Target="TZ" Default="America/New_York" Description="Timezone for logs and timestamps." Type="Variable" Display="advanced" Required="false" Mask="false">America/New_York</Config>
+</Container>
